@@ -2,7 +2,7 @@
 
 A small web form. Enter a customer and order number, pick who to notify (Erik or Kim), optionally attach photos, and press **Send Now**. The email is sent through [FormSubmit.co](https://formsubmit.co), a free service that needs no account or password.
 
-Live page: https://edeltakilo.github.io/images2email/
+Live page: https://edeltakilo.github.io/images2email/ (hosted with GitHub Pages)
 
 ## One-time activation
 
