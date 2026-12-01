@@ -10,6 +10,8 @@ font-family: verdana;
     background-color:white;
     color:rgb(0, 0, 0);
     width: 500px;
+    max-width: 100%;
+    box-sizing: border-box;
     padding:20px;
     border-radius:25px;
     text-align:center;
@@ -24,7 +26,17 @@ font-family: verdana;
     font-size:10px;
 }
 
+#result.success {
+    color: green;
+    font-weight: bold;
+}
 
-.results {
-    background-color: chartreuse;
+#result.error {
+    color: #b00020;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
 }

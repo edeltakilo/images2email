@@ -1,37 +1,26 @@
-## Welcome to GitHub Pages
+# images2email - Order Ready to Ship form
 
-You can use the [editor on GitHub](https://github.com/edeltakilo/myFirstProject/edit/main/README.md) to maintain and preview the content for your website in Markdown files.
+A small web form. Enter a customer and order number, pick who to notify (Erik or Kim), optionally attach photos, and press **Send Now**. The email is sent through [SMTPJS](https://smtpjs.com).
 
-Whenever you commit to this repository, GitHub Pages will run [Jekyll](https://jekyllrb.com/) to rebuild the pages in your site, from the content in your Markdown files.
+Live page: https://edeltakilo.github.io/images2email/
 
-### Markdown
+## One-time setup (required before it can send)
 
-Markdown is a lightweight and easy-to-use syntax for styling your writing. It includes conventions for
+The mail server login is **not** stored in this repo. Instead, the form uses an SMTPJS *secure token*, which holds the login in encrypted form and only works from the website address you lock it to.
 
-```markdown
-Syntax highlighted code block
+1. Go to https://smtpjs.com/v3/smtpjs.aspx
+2. Enter your mail server details: host `mail.prodeckparts.com`, your mailbox username and password, and the port your mail host uses for SMTP.
+3. Under allowed domains, enter `edeltakilo.github.io` so the token cannot be used from any other website.
+4. Generate the token and copy it.
+5. In `script.js`, replace `PASTE-YOUR-SMTPJS-SECURE-TOKEN-HERE` with the token and commit the change.
 
-# Header 1
-## Header 2
-### Header 3
+A secure token is safe to keep in a public repo. Never put the real mailbox password in this repo.
 
-- Bulleted
-- List
+## Changing who gets the email
 
-1. Numbered
-2. List
+Edit the `RECIPIENTS` list at the top of `script.js`. The `FROM_ADDRESS` is also there.
 
-**Bold** and _Italic_ and `Code` text
+## Notes
 
-[Link](url) and ![Image](src)
-```
-
-For more details see [Basic writing and formatting syntax](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax).
-
-### Jekyll Themes
-
-Your Pages site will use the layout and styles from the Jekyll theme you have selected in your [repository settings](https://github.com/edeltakilo/myFirstProject/settings/pages). The name of this theme is saved in the Jekyll `_config.yml` configuration file.
-
-### Support or Contact
-
-Having trouble with Pages? Check out our [documentation](https://docs.github.com/categories/github-pages-basics/) or [contact support](https://support.github.com/contact) and we’ll help you sort it out.
+- Photos are shrunk to a maximum of 1600 pixels on the longest side before sending, so large phone pictures don't make huge emails.
+- The form shows a green message only when SMTPJS confirms the email was sent. Otherwise it shows a red error message.
